@@ -8,6 +8,7 @@
 #include "games/pong.h"
 #include "games/tetris.h"
 #include "games/moonlander.h"
+#include "games/cube.h"
 
 static const menu_item_t game_menu_items[] = {
   {
@@ -25,6 +26,10 @@ static const menu_item_t game_menu_items[] = {
   {
     .text = "Moonlander",
     .data = &moonlander_template
+  },
+  {
+    .text = "Exit",
+    .data = NULL
   }
 };
 
@@ -223,8 +228,11 @@ int main(int argc, char** argv) {
       menu_event_t event = menu_update(&game_menu, &input);
 
       if (event.type == MENU_EVENT_ACTIVATE) {
-        const game_t* selected_game =
-        game_menu.items[event.index].data;
+        const game_t* selected_game = game_menu.items[event.index].data;
+
+        if (selected_game == NULL) {
+          break; /* exit main loop */
+        }
 
         memcpy(&game, selected_game, sizeof(game_t));
         menu = false;
